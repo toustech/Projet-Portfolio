@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Portfolio de Mouhamadou NDIAYE, technicien IT spécialisé en réseaux, systèmes, développement web, SIG et cybersécurité.">
+  <title>Mouhamadou NDIAYE — Technicien IT</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --surface: #111a2e;
+      --surface-raised: #15213a;
+      --text: #edf2ff;
+      --muted: #a4b0c9;
+      --line: rgba(179, 197, 230, .14);
+      --accent: #61e6c1;
+      --accent-2: #78a7ff;
+      --radius: 18px;
+      --content: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(72, 113, 204, .15), transparent 34rem),
+        radial-gradient(ellipse at 0% 40%, rgba(31, 187, 149, .08), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; top: -60px; left: 16px; z-index: 20;
+      padding: 10px 14px; border-radius: 8px; background: var(--accent); color: #07131a;
+    }
+    .skip-link:focus { top: 12px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 16, 32, .82);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+      color: #07131a; background: linear-gradient(135deg, var(--accent), #9af4d8); font-size: .85rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; padding: 0; margin: 0; }
+    .nav-links a { color: var(--muted); font-size: .91rem; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; color: var(--text); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+    }
+    .hero { min-height: 610px; display: grid; align-items: center; padding: 88px 0 96px; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; gap: 52px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--accent);
+      font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h1 { margin: 18px 0 16px; max-width: 760px; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.06; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 630px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 18px; border-radius: 11px; border: 1px solid transparent;
+      font-weight: 700; text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: #071a17; }
+    .button-primary:hover { background: #8af0d2; }
+    .button-secondary { border-color: var(--line); background: rgba(255,255,255,.025); color: var(--text); }
+    .button-secondary:hover { border-color: rgba(97,230,193,.5); }
+    .hero-card {
+      position: relative; overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(145deg, rgba(21,33,58,.92), rgba(15,23,41,.86));
+      box-shadow: 0 26px 80px rgba(0,0,0,.2);
+    }
+    .hero-card::after {
+      content: ""; position: absolute; width: 180px; height: 180px; top: -85px; right: -65px;
+      border: 1px solid rgba(97,230,193,.2); border-radius: 50%; box-shadow: 0 0 0 22px rgba(97,230,193,.035), 0 0 0 45px rgba(97,230,193,.025);
+    }
+    .terminal-top { display: flex; gap: 6px; margin-bottom: 24px; }
+    .terminal-top i { width: 8px; height: 8px; border-radius: 50%; background: #ff6f76; }
+    .terminal-top i:nth-child(2) { background: #ffc96b; }
+    .terminal-top i:nth-child(3) { background: var(--accent); }
+    .terminal-label { color: var(--muted); font: .8rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .terminal-line { margin: 12px 0; font: .94rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .terminal-line span { color: var(--accent); }
+    .terminal-line strong { color: #d7e3ff; font-weight: 500; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--muted); font-size: .84rem; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    section { padding: 88px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 38px; }
+    .section-heading h2 { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.045em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .panel {
+      padding: 28px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(17,26,46,.78);
+    }
+    .panel h3 { margin: 0 0 14px; font-size: 1.1rem; }
+    .panel p { color: var(--muted); margin: 0; }
+    .focus-list { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+    .focus-list li { display: flex; gap: 12px; color: var(--muted); }
+    .focus-list li::before { content: "↗"; color: var(--accent); font-weight: 800; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .skill-card { padding: 23px; border: 1px solid var(--line); border-radius: 15px; background: rgba(17,26,46,.72); }
+    .skill-title { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 13px; }
+    .skill-title h3 { margin: 0; font-size: 1rem; }
+    .skill-title span { color: var(--accent); font-size: .78rem; font-weight: 700; }
+    .skill-card p { margin: 0 0 16px; color: var(--muted); font-size: .9rem; }
+    .progress { height: 6px; overflow: hidden; border-radius: 99px; background: #263149; }
+    .progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card {
+      display: flex; flex-direction: column; min-height: 260px; padding: 24px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(21,33,58,.84), rgba(17,26,46,.72));
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(97,230,193,.38); }
+    .project-icon {
+      display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 20px;
+      border: 1px solid rgba(97,230,193,.18); border-radius: 13px; background: rgba(97,230,193,.08);
+      color: var(--accent); font-weight: 800;
+    }
+    .project-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .project-card p { margin: 0 0 20px; color: var(--muted); font-size: .93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; color: #c4cfe4; font-size: .75rem; }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .learning-card { position: relative; padding: 24px; border-top: 2px solid rgba(97,230,193,.55); border-radius: 0 0 15px 15px; background: rgba(17,26,46,.72); }
+    .learning-card .kind { color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .learning-card h3 { margin: 9px 0 8px; font-size: 1.05rem; }
+    .learning-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .contact-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+      padding: clamp(25px, 5vw, 48px); border: 1px solid rgba(97,230,193,.23); border-radius: 22px;
+      background: linear-gradient(120deg, rgba(97,230,193,.08), rgba(120,167,255,.07));
+    }
+    .contact-box h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.04em; }
+    .contact-box p { max-width: 580px; margin: 0; color: var(--muted); }
+    .contact-link { flex: 0 0 auto; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .footer-inner p { margin: 0; }
+    .footer-inner a { color: var(--accent); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero { min-height: auto; padding: 76px 0; }
+      .hero-card { max-width: 560px; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(var(--content), calc(100% - 32px)); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none;
+        padding: 12px 20px 20px; border-bottom: 1px solid var(--line);
+        background: rgba(11,16,32,.98); flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 4px; }
+      .hero { padding: 64px 0; }
+      .hero-copy { font-size: 1rem; }
+      section { padding: 68px 0; }
+      .about-grid, .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Mouhamadou NDIAYE, accueil">
+        <span class="brand-mark" aria-hidden="true">MN</span>
+        <span>Mouhamadou NDIAYE</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Portfolio · Infrastructure & numérique</span>
+          <h1>Bonjour, je suis<br><span>Mouhamadou NDIAYE.</span></h1>
+          <p class="hero-copy">Technicien IT, je conçois et maintiens des solutions fiables autour des réseaux, des systèmes, du web et de la cartographie.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↘</span></a>
+            <a class="button button-secondary" href="#contact">Me contacter</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Présentation de mon profil">
+          <div class="terminal-top" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="terminal-label">profil.txt</div>
+          <p class="terminal-line"><span>&gt;</span> rôle: <strong>Technicien IT</strong></p>
+          <p class="terminal-line"><span>&gt;</span> domaines: <strong>réseau · Linux · web · SIG</strong></p>
+          <p class="terminal-line"><span>&gt;</span> approche: <strong>curiosité + fiabilité</strong></p>
+          <div class="status">Toujours en apprentissage</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">À propos</span>
+          <h2>La technologie, au service du concret.</h2>
+          <p>Un profil polyvalent qui relie l’infrastructure IT aux outils numériques utiles au quotidien.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel reveal">
+            <h3>Mon profil</h3>
+            <p>Technicien IT avec des compétences en administration réseau et systèmes, développement web, SIG et cybersécurité. J’aime comprendre les besoins, bâtir des solutions pratiques et continuer à progresser dans les technologies que je mets en œuvre.</p>
+          </article>
+          <article class="panel reveal">
+            <h3>Mes domaines d’intervention</h3>
+            <ul class="focus-list">
+              <li>Administration et sécurisation d’environnements IT</li>
+              <li>Création d’applications web et gestion de données</li>
+              <li>Cartographie interactive et systèmes d’information géographique</li>
+              <li>Support et solutions de téléphonie IP</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Compétences</span>
+          <h2>Des bases solides, une pratique transversale.</h2>
+          <p>Un aperçu de mes principaux domaines techniques. Les indicateurs donnent une estimation personnelle de ma maîtrise.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-title"><h3>Réseaux & sécurité</h3><span>80%</span></div>
+            <p>Administration réseau, FortiGate / Fortinet, notions de cybersécurité.</p>
+            <div class="progress" role="progressbar" aria-label="Réseaux et sécurité" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span data-progress="80"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-title"><h3>Systèmes Linux</h3><span>75%</span></div>
+            <p>Administration de serveurs Linux et environnement Ubuntu.</p>
+            <div class="progress" role="progressbar" aria-label="Systèmes Linux" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span data-progress="75"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-title"><h3>Développement web</h3><span>78%</span></div>
+            <p>HTML, CSS, JavaScript, PHP et MySQL.</p>
+            <div class="progress" role="progressbar" aria-label="Développement web" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"><span data-progress="78"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-title"><h3>SIG & cartographie</h3><span>72%</span></div>
+            <p>Cartographie web avec Leaflet.js et traitement SIG avec QGIS.</p>
+            <div class="progress" role="progressbar" aria-label="SIG et cartographie" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span data-progress="72"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-title"><h3>Téléphonie IP</h3><span>68%</span></div>
+            <p>Solutions et équipements Grandstream et Alcatel.</p>
+            <div class="progress" role="progressbar" aria-label="Téléphonie IP" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><span data-progress="68"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-title"><h3>Cybersécurité</h3><span>70%</span></div>
+            <p>Sensibilisation, bonnes pratiques et apprentissage pratique.</p>
+            <div class="progress" role="progressbar" aria-label="Cybersécurité" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><span data-progress="70"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Projets</span>
+          <h2>Des idées transformées en outils utiles.</h2>
+          <p>Quelques projets qui illustrent mes intérêts pour la gestion IT, la donnée géographique et la sensibilisation.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-icon" aria-hidden="true">01</div>
+            <h3>MI-Gest</h3>
+            <p>Application de gestion du parc informatique pour organiser le suivi des équipements et de leur cycle de vie.</p>
+            <div class="tags"><span class="tag">Gestion IT</span><span class="tag">Web</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-icon" aria-hidden="true">02</div>
+            <h3>MI-SIG</h3>
+            <p>Système d’information géographique pour structurer et visualiser des données sur une carte interactive.</p>
+            <div class="tags"><span class="tag">SIG</span><span class="tag">Cartographie</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-icon" aria-hidden="true">03</div>
+            <h3>Sensibilisation cybersécurité</h3>
+            <p>Vidéos de sensibilisation pour rendre les bons réflexes de sécurité numérique plus accessibles.</p>
+            <div class="tags"><span class="tag">Cybersécurité</span><span class="tag">Sensibilisation</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formation">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Formation</span>
+          <h2>Apprendre, pratiquer, progresser.</h2>
+          <p>Des parcours orientés vers le développement, les réseaux et la sécurité informatique.</p>
+        </div>
+        <div class="timeline">
+          <article class="learning-card reveal">
+            <span class="kind">Développement</span>
+            <h3>GoMyCode</h3>
+            <p>Formation en développement web.</p>
+          </article>
+          <article class="learning-card reveal">
+            <span class="kind">Réseaux</span>
+            <h3>Préparation NSE4 Fortinet</h3>
+            <p>Préparation autour des solutions de sécurité réseau Fortinet.</p>
+          </article>
+          <article class="learning-card reveal">
+            <span class="kind">Cybersécurité</span>
+            <h3>TryHackMe</h3>
+            <p>Apprentissage pratique des fondamentaux de la cybersécurité.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Échangeons sur vos projets.</h2>
+            <p>Vous souhaitez discuter d’un projet IT, d’une collaboration ou simplement échanger ? Retrouvez-moi sur GitHub.</p>
+          </div>
+          <a class="button button-primary contact-link" href="https://github.com/toustech" target="_blank" rel="noopener noreferrer">
+            Voir mon GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Mouhamadou NDIAYE</p>
+      <p>Conçu avec soin · <a href="#accueil">Retour en haut ↑</a></p>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      navLinks.classList.toggle("open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Ouvrir le menu");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const progressBars = document.querySelectorAll(".progress span");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            const bar = entry.target.querySelector(".progress span");
+            if (bar) bar.style.width = `${bar.dataset.progress}%`;
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      revealItems.forEach((item) => observer.observe(item));
+      progressBars.forEach((bar) => {
+        if (!bar.closest(".reveal")) {
+          observer.observe(bar.parentElement.parentElement);
+        }
+      });
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+      progressBars.forEach((bar) => { bar.style.width = `${bar.dataset.progress}%`; });
+    }
+  </script>
+</body>
+</html>
